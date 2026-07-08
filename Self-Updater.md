@@ -1,0 +1,64 @@
+# Self Updater
+
+GeneratorPi contains an integrated update mechanism to download and apply software updates directly from GitHub.
+
+## Update Architecture
+
+The updater executes updates in two distinct stages to protect system integrity and prevent service downtime:
+
+### Stage 1: Preparation (Non-Destructive)
+1. **Download and Staging**: Files are downloaded to the temporary `.update_staging` directory. The running installation remains untouched.
+2. **Integrity Validation**: The SHA-256 hash of each staged file is verified against the checksums inside the repository's `manifest.json`.
+3. **Local Backup**: A ZIP archive snapshot of the running installation is written to the `backups/` directory before any file modification.
+4. **Decision Pause**: The updater blocks and enters the `staged` status. If local modifications or warnings are present, the updater waits for user instructions. If you click `REVERT`, the staged files are cleaned up and the update cancels safely without modifications.
+
+### Stage 2: Application (Destructive)
+Once the user confirms the update by clicking `UPDATE` (or sending a `proceed` choice to the API):
+1. **File Swap**: The application overwrites its files with the staged versions.
+2. **Service Reload**: The application restarts the background process. On managed systemd setups, this triggers a systemd service restart.
+3. **Rollback Safety**: If an unrecoverable failure occurs during Stage 2, the updater falls back, restores files from the Stage 1 ZIP backup, and returns to the previous version.
+
+---
+
+## Endpoint Sequence
+
+The Web UI drives updates through these endpoints:
+
+### GET `/api/check-update`
+Compares the local version string against the remote version published at `https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/VERSION`. Results are cached for five minutes to avoid hitting GitHub API limit ceilings during active browsing. Passing `?fresh=1` forces a live check.
+
+### GET `/api/update/changelog`
+Fetches the release notes or recent commit changelogs for display in the update prompt modal.
+
+### POST `/api/update/start`
+Spawns a background thread to begin the download and validation processes.
+
+### GET `/api/update/status`
+Returns live progress updates of the installation thread (`checking`, `downloading`, `verifying`, `backing_up`, `staged`, `restarting`, `failed`).
+
+### POST `/api/update/decide`
+Sends user confirmation to proceed or cancel. Payload takes `{"choice": "proceed"}` or `{"choice": "revert"}`.
+
+### GET `/api/update/result`
+On restart, the client queries this endpoint to fetch the exit code and logs of the last swap.
+
+### POST `/api/update/result/ack`
+Acknowledges the results and clears the temporary outcome files from disk.
+
+---
+
+## Command Line Updates
+
+Updates can also be run via shell scripts:
+
+### Standard Update script
+Run the update script in the application folder:
+```bash
+~/generatorpi/update.sh
+```
+
+### Remote Update command
+Run the script over SSH from a workstation:
+```bash
+ssh pi@generatorpi "~/generatorpi/update.sh"
+```

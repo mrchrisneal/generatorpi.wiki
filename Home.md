@@ -1,1 +1,35 @@
-Welcome to the generatorpi wiki!
+# GeneratorPi Overview
+
+GeneratorPi is a self-hosted, secure remote starter for the Powermate PM9400E generator. Driven by a Raspberry Pi and a relay, it exposes a responsive web UI and a REST API. Features include automated linear fuel tracking, Web Push notifications, auto-hashing user credentials, and an integrated self-updater.
+
+Since the Powermate PM9400E generator cannot report its state back to the Pi, the software maintains a tracked status model. Toggle operations write status state updates to a local SQLite database, and manual state-override controls allow correction if the physical generator's state falls out of sync with the software.
+
+## System Architecture
+
+```
+Browser / Phone                Raspberry Pi                     Generator
+     |                              |                               |
+     |--- HTTP Basic Auth --------->|                               |
+     |--- POST /api/start --------->|                               |
+     |                              |-- GPIO relay ON (0.25s) ----->| (prime)
+     |                              |-- wait 0.75s                  |
+     |                              |-- GPIO relay ON (0.25s) ----->| (start)
+     |                              |                               |
+     |<-- { "success": true } ------|                               |
+```
+
+## Documentation Roadmap
+
+Use the sidebar navigation to explore specific topics:
+* [[Installation]] — Step-by-step setup guides, dependencies, and testing.
+* [[Hardware-&-Wiring]] — Wiring connections between the Pi and the generator relay.
+* [[Configuration]] — Reference for the settings file and user management.
+* [[Web-UI-Guide]] — Detailed operations of the control panel and overrides.
+* [[REST-API]] — API authentication protocols, CSRF defenses, and endpoint reference.
+* [[API-Reference]] — Complete JSON request/response schema specifications for all endpoints.
+* [[Home-Assistant-Integration]] — Wire GeneratorPi into Home Assistant as a switch and sensors.
+* [[Self-Updater]] — The in-app self-updater and local backup logic.
+* [[TLS-&-Security]] — Certificate modes, security rules, and file permissions.
+* [[Web-Push-Notifications]] — Push notification prerequisites, key rotation, and setup.
+* [[Troubleshooting]] — Common issues, log locations, and debug procedures.
+* [[FAQ]] — Frequently asked questions about system operation.
