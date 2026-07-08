@@ -29,6 +29,8 @@ Use the sidebar navigation to explore specific topics:
 * [[API-Reference]] — Complete JSON request/response schema specifications for all endpoints.
 * [[Home-Assistant-Integration]] — Wire GeneratorPi into Home Assistant as a switch and sensors.
 * [[Self-Updater]] — The in-app self-updater and local backup logic.
+* [[Architecture-&-Performance]] — Why it's built this way, and every optimization (the poll queue, TLS, updater).
+* [[Wi-Fi-Diagnostics]] — The bundled `gp-monitor.py` tool for proving what's wrong with a Pi's Wi-Fi.
 * [[TLS-&-Security]] — Certificate modes, security rules, and file permissions.
 * [[Web-Push-Notifications]] — Push notification prerequisites, key rotation, and setup.
 * [[Troubleshooting]] — Common issues, log locations, and debug procedures.

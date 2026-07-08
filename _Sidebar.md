@@ -14,6 +14,10 @@
 * [[Fuel Projection & Alerts|Fuel-Projection-and-Alerts]]
 * [[Web Push Notifications|Web-Push-Notifications]]
 
+### Under the Hood
+* [[Architecture & Performance|Architecture-&-Performance]]
+* [[Wi-Fi Diagnostics|Wi-Fi-Diagnostics]]
+
 ### Developers
 * [[REST API|REST-API]]
 * [[API Reference|API-Reference]]
