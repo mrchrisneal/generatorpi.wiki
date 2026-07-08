@@ -11,6 +11,7 @@
 
 ### Operation Guides
 * [[Web UI Guide|Web-UI-Guide]]
+* [[Screenshots|Screenshots]]
 * [[Fuel Projection & Alerts|Fuel-Projection-and-Alerts]]
 * [[Web Push Notifications|Web-Push-Notifications]]
 

@@ -2,6 +2,13 @@
 
 GeneratorPi contains an integrated update mechanism to download and apply software updates directly from GitHub.
 
+The two-stage flow surfaces in the Web UI as a staged/verified prompt (nothing changed yet) and, after applying, a completion modal:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/updater-staged.png" alt="Update modal — staged and verified, ready to apply" width="380">
+  <img src="https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/updater-complete.png" alt="Update modal — update completed successfully" width="380">
+</p>
+
 ## Update Architecture
 
 The updater executes updates in two distinct stages to protect system integrity and prevent service downtime:

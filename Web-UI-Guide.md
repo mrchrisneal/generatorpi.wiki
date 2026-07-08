@@ -13,7 +13,7 @@ The layout uses an industrial control-panel aesthetic:
 * **Event Log Panel**: View the latest events recorded on disk. The panel has two tabs:
   * **Event Log**: Shows events like startup, relay triggers, and override clicks.
   * **App Log**: Displays an incremental real-time tail of `generator_control.log`.
-* **Collapsible Drawers**: Three top-level sliding panels — **Fuel Projection**, **Advanced**, and **System** metrics.
+* **Modules & Settings**: collapsible panels below the main controls — a **Fuel Projection** module, a **System** metrics module, and a **Settings** drawer for overrides, notifications, log controls, and maintenance.
 
 ---
 
@@ -29,25 +29,50 @@ The Fuel Projection drawer provides real-time estimates of tank depletion:
 
 ---
 
-## Advanced Drawer
+## Settings Drawer
 
-The Advanced panel contains administrative actions and state corrections:
+The **Settings** drawer groups state corrections, notification preferences, log controls, and maintenance actions into labelled subsections.
 
-![Advanced Drawer](https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/advanced-drawer.png)
+### Manual Override
 
-* **Push Notifications**: Enable or disable Web Push alerts for the local browser.
-* **Low-Fuel Alerts**: Set the percentage threshold (5–40%) that triggers low-fuel banners and push alerts.
-* **Fuel Projection Toggle**: Disable this switch to hide the fuel tracking UI entirely.
-* **Manual Override**: Correct the software running state without triggering the hardware relay. Use "Mark as Running" or "Mark as Stopped" if state tracking falls out of sync.
-* **Maintenance Actions**:
-  * **Restart Server**: Reload the Flask application process.
-  * **Factory Reset**: Wipes SQLite databases, clears application logs, and resets running totals back to zero. Credentials inside `generator_control.env` are preserved.
+Re-sync the tracked state after operating the unit by hand:
+
+![Settings — Manual Override](https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/settings-manual-override.png)
+
+* **Mark as Running / Mark as Stopped**: correct the software's running state when it falls out of sync. These update tracking **only** — they never crank or stop the engine or trigger the relay.
+
+### System (Notifications & Alerts)
+
+![Settings — Notifications and alerts](https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/settings-notifications.png)
+
+* **Push Notifications**: enable or disable Web Push alerts for this browser/device, with a **Test Notification** button.
+* **Low-Fuel Alerts**: toggle low-fuel alerting and set the percentage threshold that triggers banners and push alerts.
+* **Fuel Projection**: turn the fuel-projection panel and low-fuel alerts on or off for everyone.
+
+### Log Viewer
+
+![Settings — Log Viewer](https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/log-viewer.png)
+
+* **Log Source**: switch the Event Log panel between the curated event store (**Events**) and a live tail of the raw application log (**App Log**).
+* **Routine HTTP**: show or hide routine successful (2xx/3xx) request lines in the App Log. Errors (4xx/5xx) are always shown.
+
+### Reset
+
+![Settings — Reset](https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/reset.png)
+
+* **Reset Prefs**: clear this browser's saved preferences (open/closed panels, chart layout, log filters). Does not affect the generator, server, or other devices.
+* **Restart App**: restart the GeneratorPi service on the server; the page reconnects after a few seconds. The generator and relay are unaffected.
+* **Factory Reset**: wipe the app's memory — event log, application logs, lifetime run-hours, and fuel/alert settings — back to factory defaults. Login and server config are preserved. **This cannot be undone.**
 
 ---
 
-## System Drawer
+## System Module
 
-The **System** drawer is a separate top-level panel (not part of the Advanced drawer). It plots host performance history as client-rendered charts, with selectable 5m / 15m / 60m windows. It holds four panels:
+The **System** module is a separate collapsible panel. It plots host performance history as client-rendered charts, with selectable 5m / 15m / 60m windows:
+
+![System Metrics](https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/system-metrics.png)
+
+It holds four panels:
 
 * **COMPUTE**: CPU and memory utilization.
 * **LOAD**: 1-minute and 5-minute load averages.
