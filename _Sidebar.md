@@ -28,4 +28,5 @@
 
 ### Support
 * [[Troubleshooting|Troubleshooting]]
+* [[Known Issues|Known-Issues]]
 * [[FAQ|FAQ]]

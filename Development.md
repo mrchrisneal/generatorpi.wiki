@@ -82,9 +82,9 @@ Run everything from the repo root. With **no arguments** (or `help` / `-h` / `--
 
 | Subcommand | What it does |
 |------------|--------------|
-| `start`    | Start a local dev server (prints the dev-only warning banner first). Refuses to start if a dev server is already tracked, or if the chosen port is already in use — so it will never disturb another server (e.g. a live one). |
+| `start`    | Start a local dev server (prints the dev-only warning banner first). Byte-compiles the app first and refuses to launch on a syntax error. Refuses to start if a dev server is already tracked, or if the chosen port is already in use — so it will never disturb another server (e.g. a live one). |
 | `stop`     | Gracefully stop the tracked dev server (SIGTERM, then SIGKILL if needed), then confirm the port is freed. |
-| `restart`  | `stop` then `start` again with the given flags — a clean relaunch. |
+| `restart`  | `stop` then `start` again with the given flags — a clean relaunch. The byte-compile check runs **before** stopping the running server, so a syntax error never leaves the dev box with nothing running. |
 | `status`   | Report whether a dev server is running, its PID and URL, plus an independent check of the listen socket. |
 | `logs`     | Tail the dev server console log (`dev.log`). |
 

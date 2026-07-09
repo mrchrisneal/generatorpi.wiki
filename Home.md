@@ -34,4 +34,5 @@ Use the sidebar navigation to explore specific topics:
 * [[TLS-&-Security]] — Certificate modes, security rules, and file permissions.
 * [[Web-Push-Notifications]] — Push notification prerequisites, key rotation, and setup.
 * [[Troubleshooting]] — Common issues, log locations, and debug procedures.
+* [[Known-Issues]] — Known browser-engine quirks (old WebKit) and their workarounds.
 * [[FAQ]] — Frequently asked questions about system operation.
