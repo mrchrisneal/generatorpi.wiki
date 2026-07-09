@@ -20,6 +20,7 @@
 * [[Wi-Fi Diagnostics|Wi-Fi-Diagnostics]]
 
 ### Developers
+* [[Development / Dev Launcher|Development]]
 * [[REST API|REST-API]]
 * [[API Reference|API-Reference]]
 * [[Self Updater|Self-Updater]]
