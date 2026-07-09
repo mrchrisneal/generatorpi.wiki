@@ -49,9 +49,14 @@ ssh pi@generatorpi "sudo systemctl status generator_control"
   * **Fix**: Provide valid certificate files or change `SSL_CERT_MODE` back to `auto` in the configuration file.
 
 ### Web Push Failures
-* **Symptom**: Push toggle displays *"Push not configured on the server"*.
-  * **Cause**: The `pywebpush` Python library is missing or the VAPID keys are missing from the configuration file.
-  * **Fix**: Install `pywebpush` and restart the service (see [[Web-Push-Notifications]]).
+* **Symptom**: Push toggle displays a "not configured" or "not installed" message.
+  * **Cause**: Either the `py-vapid` / `http-ece` / `requests` libraries are missing on the server, or
+    libraries are present but the VAPID keypair is missing/invalid. The app now reports which of these it
+    is (a `reason` of `library_missing`, `no_keys`, or `invalid_keys`) and the toggle shows the matching
+    message — no more guessing.
+  * **Fix**: For `library_missing`, run `sudo apt install python3-py-vapid python3-http-ece python3-requests`
+    and restart the service. For `no_keys` or `invalid_keys`, see [[Web-Push-Notifications]] for the key
+    regeneration steps.
 * **Symptom**: Push toggle displays *"Push unavailable... using in-page alerts"*.
   * **Cause**: The browser is not running under a trusted secure context.
   * **Fix**: Access the server over `localhost` or import the self-signed certificate into your client device's trusted root store.

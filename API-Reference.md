@@ -69,12 +69,15 @@ Returns the full application state for the Web UI.
     "fuel_enabled": true,
     "push": {
       "supported": true,
+      "reason": "ok",
       "vapid_public_key": "BJ...",
       "subscriptions": 2
     },
     "server_now": 1751745840.5
   }
   ```
+  `push.reason` is one of `ok`, `library_missing` (py-vapid/http-ece not installed on the server),
+  `no_keys` (no VAPID keypair configured), or `invalid_keys` (a configured VAPID key fails to parse).
 
 ### POST `/api/set_running`
 Overrides the tracked engine state without operating the hardware relay.
@@ -356,6 +359,15 @@ Queries progress of a running background update.
     "progress": 0.85,
     "error": null,
     "systemd": true,
+    "stage": 1,
+    "counts": {
+      "stage1": {"warn": 1, "err": 0},
+      "stage2": {"warn": 0, "err": 0}
+    },
+    "missing_deps": [
+      {"apt": "python3-py-vapid", "feature": "Web Push", "required": false}
+    ],
+    "deps_install_cmd": "sudo apt install -y python3-http-ece python3-py-vapid",
     "log": [
       "[DOWNLOADING] 12 files",
       "[BACKING UP] ok",
@@ -366,6 +378,10 @@ Queries progress of a running background update.
     }
   }
   ```
+  `stage` tracks which stage (`1` preparation, `2` application) is active; `counts` tallies
+  warnings/errors logged per stage. `missing_deps` lists manifest-declared dependencies not importable
+  on this device (empty when everything needed is present), and `deps_install_cmd` is the copy-able
+  `apt install` one-liner for them — the updater never runs it itself.
 
 ### POST `/api/update/start`
 Triggers the update thread download phase.

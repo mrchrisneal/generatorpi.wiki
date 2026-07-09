@@ -14,16 +14,38 @@ The two-stage flow surfaces in the Web UI as a staged/verified prompt (nothing c
 The updater executes updates in two distinct stages to protect system integrity and prevent service downtime:
 
 ### Stage 1: Preparation (Non-Destructive)
-1. **Download and Staging**: Files are downloaded to the temporary `.update_staging` directory. The running installation remains untouched.
-2. **Integrity Validation**: The SHA-256 hash of each staged file is verified against the checksums inside the repository's `manifest.json`.
-3. **Local Backup**: A ZIP archive snapshot of the running installation is written to the `backups/` directory before any file modification.
-4. **Decision Pause**: The updater blocks and enters the `staged` status. If local modifications or warnings are present, the updater waits for user instructions. If you click `REVERT`, the staged files are cleaned up and the update cancels safely without modifications.
+1. **Dependency Check**: `manifest.json` declares the runtime dependencies the release needs (import
+   module, apt package, whether it's required, and the feature it enables). The updater checks each
+   against the device and lists anything missing along with a copy-able one-liner, e.g.
+   `sudo apt install -y python3-py-vapid python3-http-ece`. **It never installs anything itself** — auto-running
+   `apt` on a headless box would need broad privileged access and could hang the update over a flaky
+   link — it only tells you what to run. A missing *required* dependency is logged as an error; a missing
+   *optional* one (e.g. a Web Push library) is a warning and just means that feature stays off until you
+   install it and restart. This is why an in-app update never installs new apt packages on its own: file
+   swap + restart only. Run the printed command (or `./setup.sh reinstall`, which installs all
+   dependencies) afterward to pick up anything new.
+2. **Download and Staging**: Files are downloaded to the temporary `.update_staging` directory. The running installation remains untouched.
+3. **Integrity Validation**: The SHA-256 hash of each staged file is verified against the checksums inside the repository's `manifest.json`.
+4. **Local Backup**: A ZIP archive snapshot of the running installation is written to the `backups/` directory before any file modification.
+5. **Decision Pause**: The updater blocks and enters the `staged` status. If local modifications or warnings are present, the updater waits for user instructions. If you click `REVERT`, the staged files are cleaned up and the update cancels safely without modifications.
 
 ### Stage 2: Application (Destructive)
 Once the user confirms the update by clicking `UPDATE` (or sending a `proceed` choice to the API):
 1. **File Swap**: The application overwrites its files with the staged versions.
 2. **Service Reload**: The application restarts the background process. On managed systemd setups, this triggers a systemd service restart.
 3. **Rollback Safety**: If an unrecoverable failure occurs during Stage 2, the updater falls back, restores files from the Stage 1 ZIP backup, and returns to the previous version.
+
+### Per-Stage Warning/Error Summary
+At the end of each stage, if any warnings or errors were logged during that stage, the update log ends
+with a colored count line — a yellow `[WARNING] Stage N: X warnings encountered` and/or a red
+`[ERROR] Stage N: Y errors encountered` — so problems (like the dependency check above) can't be missed
+by scrolling past them. A clean stage adds no line. This is purely additive to the existing warning
+banner.
+
+### Manifest Forward-Compatibility
+The updater only reads the manifest keys it understands and ignores anything else, so a future release
+can add new manifest fields (as this release did with `dependencies`) without breaking older installs
+checking for updates.
 
 ---
 
