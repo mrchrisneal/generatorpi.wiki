@@ -87,6 +87,17 @@ Overrides the tracked engine state without operating the hardware relay.
   {"success": true, "running": true}
   ```
 
+### POST `/api/runtime/hours`
+Manually sets (overrides) the lifetime run-hours odometer and persists it to disk. A tracked-state correction only — it never operates the relay or the engine. The value is clamped to `[0, 1000000]` and rounded to three decimals; the fuel projection is preserved across the change, and if the generator is running the current run is re-baselined so the live odometer reads the new value immediately. A missing, non-numeric, or non-finite (`Infinity`/`NaN`) value is rejected with `400 Bad Request`.
+* **Payload**:
+  ```json
+  {"hours": 250.5}
+  ```
+* **Success Response (200 OK)**:
+  ```json
+  {"success": true, "total_run_hours": 250.5}
+  ```
+
 ---
 
 ## Fuel Projection

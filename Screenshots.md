@@ -38,9 +38,9 @@ Re-sync the tracked state after operating the unit by hand. **Mark as Running** 
 
 ## Settings — Notifications & Alerts
 
-Web Push notifications for this device (with a Test Notification button), low-fuel alerting with an adjustable percentage threshold, and a global toggle for the fuel-projection panel and low-fuel alerts.
+The **System** subsection: Web Push notifications for this device (with a Test Notification button), low-fuel alerting with an adjustable percentage threshold, a global toggle for the fuel-projection panel and low-fuel alerts, and a **Total Runtime** control to manually set the lifetime run-hours odometer (saved to disk; tracked-state only — it never touches the relay).
 
-![Settings — push notifications, low-fuel alert threshold, and fuel projection toggle](https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/settings-notifications.png)
+![Settings — push notifications, low-fuel alert threshold, fuel projection toggle, and total-runtime override](https://raw.githubusercontent.com/mrchrisneal/generatorpi/main/docs/screenshots/settings-notifications.png)
 
 ---
 

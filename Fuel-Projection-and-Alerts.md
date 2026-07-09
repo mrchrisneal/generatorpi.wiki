@@ -14,6 +14,8 @@ projected_level = fill_level − drain_rate × (total_run_hours − fill_run_hou
 * `fill_run_hours`: The lifetime odometer reading (`total_run_hours`) at the moment of refueling.
 * `drain_rate`: The fuel consumption rate in percentage points per hour (defaults to 6.4 %/hr).
 
+> **Note:** The projection depends on the *difference* `total_run_hours − fill_run_hours` (run-hours since the last fill), not the absolute odometer. Manually overriding the odometer via **Settings → System → Total Runtime** shifts `fill_run_hours` by the same amount, so this difference — and therefore the projected level — is preserved and the tank gauge does not jump.
+
 ---
 
 ## Calibration and Adjustments

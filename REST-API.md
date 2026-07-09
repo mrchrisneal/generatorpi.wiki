@@ -47,6 +47,7 @@ This table is an index of every route. For the full request and response JSON sc
 | `GET` | `/api/status` | None | Returns the basic generator state dictionary |
 | `GET` | `/api/state` | None | Returns the full UI state snapshot (running + fuel + alerts + time) |
 | `POST` | `/api/set_running` | `{"running": bool}` | Manually overrides the tracked running state |
+| `POST` | `/api/runtime/hours` | `{"hours": float}` | Manually sets the lifetime run-hours odometer (tracked-state only; persisted) |
 | `GET` | `/api/events` | Query parameters | Reads the SQLite event log database (newest first) |
 | `POST` | `/api/fuel/reading` | `{"level": float}` | Records an observed fuel tank level percentage |
 | `POST` | `/api/fuel/rate` | `{"rate": float}` | Overrides the current fuel drain rate in %/hr |

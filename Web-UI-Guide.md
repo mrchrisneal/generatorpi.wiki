@@ -9,7 +9,7 @@ The layout uses an industrial control-panel aesthetic:
 ## Interface Overview
 
 * **Power Switch Toggle**: Flip **up** to start the generator and **down** to stop it. Starts require a safety confirmation modal.
-* **Odometer Display**: Displays lifetime accumulated run-hours (`total_run_hours`), ticking live while the engine is running.
+* **Odometer Display**: Displays lifetime accumulated run-hours (`total_run_hours`), ticking live while the engine is running. The value can be corrected manually from **Settings → System → Total Runtime** (see below).
 * **Event Log Panel**: View the latest events recorded on disk. The panel has two tabs:
   * **Event Log**: Shows events like startup, relay triggers, and override clicks.
   * **App Log**: Displays an incremental real-time tail of `generator_control.log`.
@@ -48,6 +48,7 @@ Re-sync the tracked state after operating the unit by hand:
 * **Push Notifications**: enable or disable Web Push alerts for this browser/device, with a **Test Notification** button.
 * **Low-Fuel Alerts**: toggle low-fuel alerting and set the percentage threshold that triggers banners and push alerts.
 * **Fuel Projection**: turn the fuel-projection panel and low-fuel alerts on or off for everyone.
+* **Total Runtime**: manually set (override) the lifetime run-hours odometer — for example, to match the engine's own hour meter. Enter a value and press **Set**; it is saved to disk. Like the Manual Override controls it corrects the tracked value **only** — it never cranks or stops the engine or touches the relay — and it preserves the fuel projection (the tank gauge does not jump). Setting it while the generator is running re-baselines the current run so the odometer reads your value immediately.
 
 ### Log Viewer
 
