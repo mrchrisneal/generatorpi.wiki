@@ -4,6 +4,7 @@
 ### Getting Started
 * [[Installation|Installation]]
 * [[Hardware & Wiring|Hardware-&-Wiring]]
+* [[Integrations|Integrations]]
 
 ### Administration
 * [[Configuration|Configuration]]
@@ -11,12 +12,14 @@
 
 ### Operation Guides
 * [[Web UI Guide|Web-UI-Guide]]
+* [[Power View Guide|Power-View-Guide]]
 * [[Screenshots|Screenshots]]
 * [[Fuel Projection & Alerts|Fuel-Projection-and-Alerts]]
 * [[Web Push Notifications|Web-Push-Notifications]]
 
 ### Under the Hood
 * [[Architecture & Performance|Architecture-&-Performance]]
+* [[Power Source Detection|Power-Source-Detection]]
 * [[App Watchdog|App-Watchdog]]
 * [[Link Watchdog|Link-Watchdog]]
 * [[Wi-Fi Diagnostics|Wi-Fi-Diagnostics]]
