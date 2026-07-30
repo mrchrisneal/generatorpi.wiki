@@ -97,12 +97,12 @@ To rotate one of these keys, clear the value (leave `API_KEY=`) or delete the wh
 | Setting | Default | Description |
 | :--- | :--- | :--- |
 | `RELAY_PIN` | `27` | BCM GPIO pin number that drives the relay |
-| `MAX_START_RETRIES` | `1` | How many prime-and-start press pairs one start command performs |
+| `START_PRIME_PAIRS` | `1` | How many prime-and-start press pairs one start command performs. Allowed range 1-3 |
 | `BUTTON_PRESS_DURATION` | `0.25` | Seconds the relay stays closed for one press |
 | `PRIME_DELAY` | `0.75` | Seconds between the prime press and the start press |
 | `RETRY_DELAY` | `5.0` | Seconds between one attempt and the next |
 
-A start command presses the button, waits `PRIME_DELAY`, and presses again. The generator reports nothing back, so nothing here reacts to success or failure. `MAX_START_RETRIES` is a count of attempts that always run in full, with `RETRY_DELAY` between them. A stop command is one press, and it uses `BUTTON_PRESS_DURATION` only.
+A start command presses the button, waits `PRIME_DELAY`, and presses again. The generator reports nothing back, so nothing here reacts to success or failure. `START_PRIME_PAIRS` is a count of pairs that always run in full, with `RETRY_DELAY` between them. Each pair is two presses, so a value of 2 sends four presses. The start button is also the stop button, so the extra presses can stop a unit that already started. The allowed range is 1 to 3; any other value, or a value that is not a number, is ignored and the default of 1 is used. A stop command is one press, and it uses `BUTTON_PRESS_DURATION` only.
 
 > [!CAUTION]
 > These five values drive a physical engine through a relay. A press held too long, or a prime delay
