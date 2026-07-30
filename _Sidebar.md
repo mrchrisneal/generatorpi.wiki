@@ -17,6 +17,8 @@
 
 ### Under the Hood
 * [[Architecture & Performance|Architecture-&-Performance]]
+* [[App Watchdog|App-Watchdog]]
+* [[Link Watchdog|Link-Watchdog]]
 * [[Wi-Fi Diagnostics|Wi-Fi-Diagnostics]]
 
 ### Developers

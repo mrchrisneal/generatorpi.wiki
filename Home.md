@@ -1,5 +1,11 @@
 # GeneratorPi Overview
 
+> [!IMPORTANT]
+> **These pages are under construction and are being actively revised for v2.0.**
+> Some pages are incomplete, some are still being written, and a few describe behaviour that
+> v2.0 changes. Where a page and the application disagree, trust the application. If a link
+> here does not open a page yet, that page has not been written.
+
 GeneratorPi is a self-hosted, secure remote starter for the Powermate PM9400E generator. Driven by a Raspberry Pi and a relay, it exposes a responsive web UI and a REST API. Features include automated linear fuel tracking, Web Push notifications, auto-hashing user credentials, and an integrated self-updater.
 
 Since the Powermate PM9400E generator cannot report its state back to the Pi, the software maintains a tracked status model. Toggle operations write status state updates to a local SQLite database, and manual state-override controls allow correction if the physical generator's state falls out of sync with the software.
@@ -30,6 +36,8 @@ Use the sidebar navigation to explore specific topics:
 * [[Home-Assistant-Integration]] — Wire GeneratorPi into Home Assistant as a switch and sensors.
 * [[Self-Updater]] — The in-app self-updater and local backup logic.
 * [[Architecture-&-Performance]] — Why it's built this way, and every optimization (the poll queue, TLS, updater).
+* [[App-Watchdog]]: How the Pi's service manager keeps GeneratorPi alive, and how to read the record.
+* [[Link-Watchdog]]: The optional `gp-netwatch` service, its recovery ladder, and its guards.
 * [[Wi-Fi-Diagnostics]] — The bundled `gp-monitor.py` tool for proving what's wrong with a Pi's Wi-Fi.
 * [[TLS-&-Security]] — Certificate modes, security rules, and file permissions.
 * [[Web-Push-Notifications]] — Push notification prerequisites, key rotation, and setup.
