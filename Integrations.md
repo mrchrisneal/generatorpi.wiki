@@ -150,6 +150,11 @@ output is only ever energized by generator output. The same meter on the utility
 numbers, says the opposite thing. GeneratorPi therefore never guesses. You declare the tap point, and
 until you do, every wiring rule stays inert.
 
+> [!NOTE]
+> These two keys are set in the settings file only. The Settings page has no control for them, so there
+> is nothing to hunt for on screen. The "Shown as" column below is the wording the app uses when it
+> reports what you declared.
+
 The vocabulary is the same for both sources:
 
 | Value | Shown as |
